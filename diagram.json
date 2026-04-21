@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Gaza Akhtar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 39, "left": -58.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -33.6,
+      "left": 268.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -33.6,
+      "left": 345.05,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -147.6,
+      "left": 272.6,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -147.6,
+      "left": 339.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -310.4,
+      "left": -4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-ir-receiver", "id": "ir1", "top": -116.55, "left": 94.22, "attrs": {} },
+    { "type": "wokwi-ir-remote", "id": "remote1", "top": -67.2, "left": -249.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:SCL", "uno:A5.2", "orange", [ "h-19.2", "v240.3", "h38.4" ] ],
+    [ "lcd1:SDA", "uno:A4.2", "green", [ "h-28.8", "v259.4", "h58" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h-86.4", "v528.1", "h188.2" ] ],
+    [ "lcd1:GND", "uno:GND.1", "black", [ "h-48", "v268.8", "h105.3" ] ],
+    [ "ir1:GND", "uno:GND.1", "black", [ "v19.2", "h-57.9" ] ],
+    [ "ir1:VCC", "uno:5V", "red", [ "v38.4", "h-192", "v240", "h169" ] ],
+    [ "ir1:DAT", "uno:2", "gold", [ "v28.8", "h43.9" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "h-18.8", "v115.2", "h-211.5" ] ],
+    [ "led2:C", "uno:GND.1", "black", [ "v115.2", "h-297.5" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "led2:A", "r2:1", "red", [ "v0" ] ],
+    [ "r1:2", "uno:5", "green", [ "v18", "h-147.8" ] ],
+    [ "r2:2", "uno:3", "red", [ "v27.6", "h-205.6" ] ]
+  ],
+  "dependencies": {}
+}
